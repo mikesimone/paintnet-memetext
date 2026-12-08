@@ -1,0 +1,30 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Per-user install (no admin prompt) into the Paint.NET per-user plugin folder,
+       which both the classic and Microsoft Store editions of Paint.NET 5 load. -->
+  <Package Name="Meme Text for Paint.NET" Manufacturer="Mike Simone" Version="$(Version)"
+           UpgradeCode="{6C1FDA65-06A1-4A7B-A5BF-B57235C6B0A6}" Scope="perUser" Compressed="yes" Language="1033">
+    <SummaryInformation Description="Meme Text effect plugin for Paint.NET 5.2+" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Meme Text is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPCOMMENTS" Value="Effects &gt; Text Formations &gt; Meme Text. Restart Paint.NET after installing." />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="PersonalFolder">
+      <Directory Id="PdnAppFiles" Name="paint.net App Files">
+        <Directory Id="EffectsDir" Name="Effects">
+          <Component Id="MemeTextDll" Guid="{CFE1BD05-7D8C-464C-93BD-F47A5B842386}">
+            <File Id="MemeTextDllFile" Source="$(PluginDll)" />
+            <RegistryValue Root="HKCU" Key="Software\MemeText" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+            <!-- Only removed if empty, so other plugins are never touched. -->
+            <RemoveFolder Id="RemoveEffectsDir" On="uninstall" />
+            <RemoveFolder Id="RemovePdnAppFiles" Directory="PdnAppFiles" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Meme Text">
+      <ComponentRef Id="MemeTextDll" />
+    </Feature>
+  </Package>
+</Wix>

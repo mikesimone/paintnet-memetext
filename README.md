@@ -34,3 +34,13 @@ Restart Paint.NET after installing.
 
 `test/` is a console harness that renders the text engine to a PNG without
 Paint.NET (`dotnet run --project test -- render out.png`).
+
+## Release packaging
+```powershell
+.\package.ps1 -Version 1.0.0
+```
+Produces in `dist\` (git-ignored):
+- `MemeText-<ver>.zip` - the DLL plus `README.txt` install steps. This is the forum-standard download.
+- `MemeText-<ver>.msi` - per-user installer (WiX 5, no admin prompt) that drops `MemeText.dll` into
+  `Documents\paint.net App Files\Effects` (works for classic and Store Paint.NET). Upgrades in place
+  via a fixed UpgradeCode; uninstall removes only this DLL. Bump `-Version` for each release.
