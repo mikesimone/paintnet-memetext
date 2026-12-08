@@ -8,6 +8,9 @@
     <MediaTemplate EmbedCab="yes" />
     <Property Id="ARPCOMMENTS" Value="Effects &gt; Text Formations &gt; Meme Text. Restart Paint.NET after installing." />
     <Property Id="ARPNOMODIFY" Value="1" />
+    <Icon Id="MemeTextIco" SourceFile="$(IconDir)MemeText.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MemeTextIco" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/mikesimone/paintnet-memetext" />
 
     <StandardDirectory Id="PersonalFolder">
       <Directory Id="PdnAppFiles" Name="paint.net App Files">

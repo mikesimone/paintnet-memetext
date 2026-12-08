@@ -19,7 +19,7 @@ public sealed class PluginInfo : IPluginSupportInfo
     public string Copyright => "© 2026 Mike Simone";
     public string DisplayName => "Meme Text";
     public Version Version => typeof(PluginInfo).Assembly.GetName().Version ?? new Version(1, 0);
-    public Uri WebsiteUri => new("https://forums.getpaint.net/");
+    public Uri WebsiteUri => new("https://github.com/mikesimone/paintnet-memetext");
 }
 
 public sealed class MemeTextEffect : PropertyBasedBitmapEffect
@@ -46,8 +46,23 @@ public sealed class MemeTextEffect : PropertyBasedBitmapEffect
     MemeSettings? lastSaved;
 
     public MemeTextEffect()
-        : base("Meme Text", (IBitmapSource?)null, "Text Formations", BitmapEffectOptions.Create() with { IsConfigurable = true })
+        : base("Meme Text", LoadIcon(), "Text Formations", BitmapEffectOptions.Create() with { IsConfigurable = true })
     {
+    }
+
+    /// <summary>Menu icon: 16 px at 100% scaling, the closest larger embedded size on high-DPI screens.</summary>
+    static System.Drawing.Image? LoadIcon()
+    {
+        try
+        {
+            float scale;
+            using (System.Drawing.Graphics g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) scale = g.DpiX / 96f;
+            int want = (int)Math.Ceiling(16 * scale);
+            int size = new[] { 16, 20, 24, 32, 48, 64 }.FirstOrDefault(s => s >= want, 64);
+            using System.IO.Stream? s = typeof(MemeTextEffect).Assembly.GetManifestResourceStream($"MemeText.icon{size}.png");
+            return s is null ? null : new System.Drawing.Bitmap(s);
+        }
+        catch { return null; }
     }
 
     protected override PropertyCollection OnCreatePropertyCollection()

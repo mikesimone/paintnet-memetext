@@ -1,9 +1,19 @@
-# Meme Text (Paint.NET effect)
+# <img src="docs/icon.png" width="40" align="top"> Meme Text (Paint.NET effect)
 
 Classic meme text for Paint.NET 5.2+: white Impact (configurable) with a black
 (configurable) outline and a drop shadow, previewed live on the canvas as you type.
 
+![Example](docs/example.png)
+
 **Menu:** Effects > Text Formations > Meme Text
+
+## Download
+Grab the latest from [Releases](https://github.com/mikesimone/paintnet-memetext/releases/latest):
+- **MemeText-x.y.z.msi** - double-click installer, no admin rights needed. Close Paint.NET first.
+- **MemeText-x.y.z.zip** - just the DLL: copy `MemeText.dll` into
+  `Documents\paint.net App Files\Effects` (create the folders if needed) and restart Paint.NET.
+
+Both work with the classic and Microsoft Store editions of Paint.NET. Requires Paint.NET **5.2 or newer**.
 
 ## Controls
 | Control | Default | Notes |

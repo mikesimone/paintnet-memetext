@@ -13,6 +13,9 @@
     <PdnDir Condition="'$(PdnDir)'==''">C:\Program Files\paint.net</PdnDir>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources/icon*.png" LogicalName="MemeText.%(Filename).png" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="PaintDotNet.Base"><HintPath>$(PdnDir)\PaintDotNet.Base.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="PaintDotNet.ComponentModel"><HintPath>$(PdnDir)\PaintDotNet.ComponentModel.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="PaintDotNet.Core"><HintPath>$(PdnDir)\PaintDotNet.Core.dll</HintPath><Private>false</Private></Reference>

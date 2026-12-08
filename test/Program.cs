@@ -46,3 +46,49 @@ if (args.Length > 1 && args[0] == "render")
     }
     bmp.Save(args[1], System.Drawing.Imaging.ImageFormat.Png);
 }
+if (args.Length > 1 && args[0] == "icon")
+{
+    // Menu icon: a bold white "T" with a black outline and a soft drop shadow, transparent background.
+    foreach (int size in new[] { 16, 20, 24, 32, 48, 64, 256 })
+    {
+        var st = new MemeText.MemeSettings
+        {
+            Text = "T", FontFamily = "Impact", AllCaps = true, FontSize = (int)(size * 1.02),
+            LockOutline = false, OutlinePercent = size <= 24 ? 11 : 9,
+            PositionY = -0.02, PositionX = -0.04, WrapWidthPercent = 100,
+            ShadowDistance = Math.Max(1, size / 14), ShadowAngle = -45, ShadowBlur = Math.Max(0, size / 20), ShadowOpacity = 75,
+        };
+        var px = MemeText.MemeRenderer.Render(st, size, size)!;
+        using var bmp = new System.Drawing.Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) bmp.SetPixel(x, y, System.Drawing.Color.FromArgb(unchecked((int)px[y * size + x])));
+        bmp.Save(Path.Combine(args[1], $"icon{size}.png"), System.Drawing.Imaging.ImageFormat.Png);
+    }
+}
+if (args.Length > 1 && args[0] == "preview")
+{
+    // Upscaled nearest-neighbour preview of the small icons on light and dark backgrounds.
+    int[] sizes = { 16, 24, 32, 48 }; int scale = 6, pad = 10;
+    using var outBmp = new System.Drawing.Bitmap(sizes.Sum(s => s * scale + pad) + pad, 2 * (48 * scale + pad) + pad);
+    using var g = System.Drawing.Graphics.FromImage(outBmp);
+    g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+    g.FillRectangle(System.Drawing.Brushes.WhiteSmoke, 0, 0, outBmp.Width, outBmp.Height / 2);
+    g.FillRectangle(new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(43, 43, 43)), 0, outBmp.Height / 2, outBmp.Width, outBmp.Height / 2);
+    for (int row = 0; row < 2; row++) { int x = pad; foreach (int s in sizes) { using var ic = new System.Drawing.Bitmap(Path.Combine(args[1], $"icon{s}.png")); g.DrawImage(ic, x, pad + row * (48 * scale + pad), s * scale, s * scale); x += s * scale + pad; } }
+    outBmp.Save(Path.Combine(args[1], "preview.png"));
+}
+if (args.Length > 2 && args[0] == "ico")
+{
+    // ICO with PNG-compressed entries (Vista+), from icon<size>.png files in args[1].
+    int[] sizes = { 16, 24, 32, 48, 64, 256 };
+    var blobs = sizes.Select(s => File.ReadAllBytes(Path.Combine(args[1], $"icon{s}.png"))).ToArray();
+    using var fs = File.Create(args[2]); using var w = new BinaryWriter(fs);
+    w.Write((short)0); w.Write((short)1); w.Write((short)sizes.Length);
+    int offset = 6 + 16 * sizes.Length;
+    for (int i = 0; i < sizes.Length; i++)
+    {
+        w.Write((byte)(sizes[i] >= 256 ? 0 : sizes[i])); w.Write((byte)(sizes[i] >= 256 ? 0 : sizes[i]));
+        w.Write((byte)0); w.Write((byte)0); w.Write((short)1); w.Write((short)32);
+        w.Write(blobs[i].Length); w.Write(offset); offset += blobs[i].Length;
+    }
+    foreach (var b in blobs) w.Write(b);
+}
