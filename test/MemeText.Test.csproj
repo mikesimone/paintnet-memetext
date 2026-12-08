@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <PdnDir>C:\Program Files\paint.net</PdnDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\MemeSettings.cs" />
+    <Compile Include="..\src\MemeRenderer.cs" />
+    <Reference Include="PaintDotNet.Framework"><HintPath>$(PdnDir)\PaintDotNet.Framework.dll</HintPath></Reference>
+    <Reference Include="PaintDotNet.PropertySystem"><HintPath>$(PdnDir)\PaintDotNet.PropertySystem.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
